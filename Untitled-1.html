@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="login-container">
+    <div class="login-box">
+        <h1>📚 SMART STUDY PLANNER</h1>
+        <p>Plan Smart. Study Better. Achieve More.</p>
+
+        <h2 id="formTitle">Student Login</h2>
+
+        <form id="authForm">
+            <input type="text" id="studentName"
+                   placeholder="Full Name" class="hidden">
+
+            <input type="email" id="email"
+                   placeholder="Email Address" required>
+
+            <input type="password" id="password"
+                   placeholder="Password" required>
+
+            <button type="submit" id="authButton">Login</button>
+        </form>
+
+        <p id="toggleText">
+            Don't have an account?
+            <a href="#" onclick="toggleForm()">Register</a>
+        </p>
+    </div>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="mainApp" class="hidden">
+
+    <aside class="sidebar">
+        <h2>🎓 Smart Planner</h2>
+
+        <button onclick="showPage('dashboard')">Dashboard</button>
+        <button onclick="showPage('profile')">Student Profile</button>
+        <button onclick="showPage('subjects')">My Subjects</button>
+        <button onclick="showPage('tasks')">Assignments</button>
+        <button onclick="showPage('calendar')">Exam Preparation</button>
+        <button onclick="showPage('analytics')">Progress Analytics</button>
+        <button onclick="showPage('library')">📚 Mini Library</button>
+
+        <button class="logout" onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="content">
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page">
+            <h1 id="welcome">Welcome Student 👋</h1>
+            <p>Manage your academic activities in one place.</p>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Subjects</h3>
+                    <h1 id="subjectCount">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Tasks</h3>
+                    <h1 id="taskCount">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Completed Tasks</h3>
+                    <h1 id="completedCount">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Study Progress</h3>
+                    <h1 id="progressCount">0%</h1>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Today's Motivation 🚀</h2>
+                <p>Success is the sum of small efforts repeated every day.</p>
+            </div>
+
+            <div class="panel">
+                <h2>Upcoming Examinations</h2>
+                <div id="dashboardExams"></div>
+            </div>
+        </section>
+
+        <!-- STUDENT PROFILE -->
+        <section id="profile" class="page hidden">
+            <h1>Student Profile</h1>
+
+            <input id="profileName" placeholder="Student Name">
+            <input id="college" placeholder="College Name">
+
+            <select id="course">
+                <option value="">Select Course</option>
+                <option>BCA</option>
+                <option>B.Tech</option>
+                <option>BBA</option>
+                <option>B.Sc</option>
+                <option>B.Com</option>
+                <option>MCA</option>
+            </select>
+
+            <select id="year">
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+            </select>
+
+            <select id="semester">
+                <option>Semester 1</option>
+                <option>Semester 2</option>
+                <option>Semester 3</option>
+                <option>Semester 4</option>
+                <option>Semester 5</option>
+                <option>Semester 6</option>
+                <option>Semester 7</option>
+                <option>Semester 8</option>
+            </select>
+
+            <button onclick="saveProfile()">Save Profile</button>
+        </section>
+
+        <!-- SUBJECTS -->
+        <section id="subjects" class="page hidden">
+            <h1>My Subjects 📚</h1>
+
+            <div class="panel">
+                <input id="subjectInput" placeholder="Enter Subject Name">
+                <button onclick="addSubject()">Add Subject</button>
+            </div>
+
+            <div id="subjectList" class="subject-grid"></div>
+        </section>
+
+        <!-- SUBJECT DETAILS -->
+        <section id="subjectDetails" class="page hidden">
+            <button onclick="showPage('subjects')">← Back</button>
+            <h1 id="selectedSubject"></h1>
+
+            <div class="module-grid">
+
+                <div class="module-card">
+                    <h2>📖 Study Materials</h2>
+                    <textarea id="noteInput" placeholder="Write your notes..."></textarea>
+                    <button onclick="saveNote()">Save Notes</button>
+                    <div id="notesList"></div>
+                </div>
+
+                <div class="module-card">
+                    <h2>⏰ Study Timer</h2>
+                    <div id="timer">25:00</div>
+                    <button onclick="startTimer()">Start</button>
+                    <button onclick="pauseTimer()">Pause</button>
+                    <button onclick="resetTimer()">Reset</button>
+                </div>
+
+                <div class="module-card">
+                    <h2>✅ Assignments</h2>
+                    <input id="assignmentInput" placeholder="Enter Assignment">
+                    <input id="assignmentDate" type="date">
+                    <button onclick="addAssignment()">Add Assignment</button>
+                    <div id="assignmentList"></div>
+                </div>
+
+                <div class="module-card">
+                    <h2>📊 Progress Tracking</h2>
+                    <input id="chapterInput" placeholder="Enter Chapter Name">
+                    <button onclick="addChapter()">Add Chapter</button>
+                    <div id="chapterList"></div>
+                </div>
+
+                <div class="module-card">
+                    <h2>🎯 Examination Preparation</h2>
+                    <input id="examInput" placeholder="Exam Name">
+                    <input id="examDate" type="date">
+                    <textarea id="examNotes" placeholder="Revision notes"></textarea>
+                    <button onclick="addExam()">Save Exam Plan</button>
+                    <div id="examList"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ALL TASKS -->
+        <section id="tasks" class="page hidden">
+            <h1>Academic Assignments</h1>
+            <div id="allTasks"></div>
+        </section>
+
+        <!-- EXAM PLANNER -->
+        <section id="calendar" class="page hidden">
+            <h1>Examination Planner 🎯</h1>
+            <div id="allExams"></div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analytics" class="page hidden">
+            <h1>Progress Analytics 📊</h1>
+            <div class="panel">
+                <h2>Overall Task Completion</h2>
+                <div class="progress-bar">
+                    <div id="progressBar"></div>
+                </div>
+                <h2 id="analyticsText">0% Completed</h2>
+            </div>
+        </section>
+
+        <!-- MINI LIBRARY -->
+
+<section id="library" class="page hidden">
+
+    <h1>📚 Mini Digital Library</h1>
+
+    <p>One place for all your academic resources.</p>
+
+    <div class="panel">
+
+        <h2>Add New Resource</h2>
+
+        <input type="text" id="bookTitle"
+        placeholder="Enter Book or Resource Name">
+
+        <select id="bookCategory">
+            <option value="E-Book">E-Book</option>
+            <option value="Study Notes">Study Notes</option>
+            <option value="Previous Papers">Previous Papers</option>
+            <option value="Reference Books">Reference Books</option>
+            <option value="Bookmarks">Educational Websites</option>
+        </select>
+
+        <input type="text" id="bookSubject"
+        placeholder="Enter Subject Name">
+
+        <input type="url" id="bookLink"
+        placeholder="Enter PDF or Website Link">
+
+        <textarea id="bookDescription"
+        placeholder="Enter Resource Description"></textarea>
+
+        <button onclick="addLibraryResource()">
+            Add to Library
+        </button>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Search Your Library 🔍</h2>
+
+            <input type="text" id="librarySearch"
+            placeholder="Search books, notes or subjects..."
+            oninput="loadLibrary()">
+
+            <select id="libraryFilter" onchange="loadLibrary()">
+                <option value="All">All Categories</option>
+                <option value="E-Book">E-Books</option>
+                <option value="Study Notes">Study Notes</option>
+                <option value="Previous Papers">Previous Papers</option>
+                <option value="Reference Books">Reference Books</option>
+                <option value="Bookmarks">Educational Websites</option>
+            </select>
+
+        </div>
+
+        <div id="libraryList" class="library-grid"></div>
+
+        </section>
+
+    </main>
+</div>
+
+<script>
+(() => {
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const storageKey = 'smartStudyPlannerData';
+    const sessionKey = 'smartStudyPlannerSession';
+    const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    let data;
+    try { data = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch (_) { data = {}; }
+    data.profile = data.profile || {};
+    for (const key of ['subjects', 'tasks', 'exams', 'library']) if (!Array.isArray(data[key])) data[key] = [];
+    let selectedSubjectId = null, registering = false, secondsLeft = 25 * 60, timer = null;
+    const save = () => localStorage.setItem(storageKey, JSON.stringify(data));
+    const makeId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const currentSubject = () => data.subjects.find(subject => subject.id === selectedSubjectId);
+    const subjectName = id => data.subjects.find(subject => subject.id === id)?.name || 'General';
+
+    window.toggleForm = () => {
+        registering = !registering;
+        $('formTitle').textContent = registering ? 'Create Student Account' : 'Student Login';
+        $('authButton').textContent = registering ? 'Register' : 'Login';
+        $('studentName').classList.toggle('hidden', !registering);
+        $('studentName').required = registering;
+        $('toggleText').innerHTML = registering
+            ? 'Already have an account? <a href="#" onclick="toggleForm(); return false">Login</a>'
+            : 'Don\'t have an account? <a href="#" onclick="toggleForm(); return false">Register</a>';
+    };
+    window.showPage = page => {
+        document.querySelectorAll('.content > .page').forEach(section => section.classList.add('hidden'));
+        if ($(page)) $(page).classList.remove('hidden');
+        render();
+    };
+    window.logout = () => {
+        sessionStorage.removeItem(sessionKey);
+        $('mainApp').classList.add('hidden'); $('loginPage').classList.remove('hidden');
+        clearInterval(timer); timer = null;
+    };
+    function activate(name, email) {
+        data.profile.name = data.profile.name || name || email.split('@')[0] || 'Student';
+        data.profile.email = email;
+        save(); sessionStorage.setItem(sessionKey, 'active');
+        $('loginPage').classList.add('hidden'); $('mainApp').classList.remove('hidden');
+        loadProfile(); showPage('dashboard');
+    }
+    $('authForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const email = $('email').value.trim();
+        if (!email || !$('password').value || (registering && !$('studentName').value.trim())) return;
+        activate(registering ? $('studentName').value.trim() : data.profile.name, email);
+    });
+    function loadProfile() {
+        $('profileName').value = data.profile.name || '';
+        $('college').value = data.profile.college || '';
+        for (const key of ['course', 'year', 'semester']) if (data.profile[key]) $(key).value = data.profile[key];
+        $('welcome').textContent = `Welcome ${data.profile.name || 'Student'} 👋`;
+    }
+    window.saveProfile = () => {
+        data.profile.name = $('profileName').value.trim() || 'Student';
+        data.profile.college = $('college').value.trim();
+        for (const key of ['course', 'year', 'semester']) data.profile[key] = $(key).value;
+        save(); loadProfile();
+    };
+    window.addSubject = () => {
+        const name = $('subjectInput').value.trim();
+        if (!name) return $('subjectInput').focus();
+        if (!data.subjects.some(subject => subject.name.toLowerCase() === name.toLowerCase()))
+            data.subjects.push({id:makeId(), name, notes:[], chapters:[]});
+        $('subjectInput').value = ''; save(); render();
+    };
+    window.openSubject = id => {
+        selectedSubjectId = id;
+        const subject = currentSubject();
+        if (!subject) return;
+        $('selectedSubject').textContent = subject.name;
+        showPage('subjectDetails');
+    };
+    window.deleteSubject = id => {
+        data.subjects = data.subjects.filter(subject => subject.id !== id);
+        data.tasks = data.tasks.filter(task => task.subjectId !== id);
+        data.exams = data.exams.filter(exam => exam.subjectId !== id);
+        if (selectedSubjectId === id) selectedSubjectId = null;
+        save(); render();
+    };
+    window.saveNote = () => {
+        const subject = currentSubject(), text = $('noteInput').value.trim();
+        if (!subject || !text) return;
+        subject.notes = subject.notes || [];
+        subject.notes.unshift({id:makeId(), text, date:new Date().toLocaleDateString()});
+        $('noteInput').value = ''; save(); render();
+    };
+    window.deleteNote = id => {
+        const subject = currentSubject();
+        if (subject) subject.notes = (subject.notes || []).filter(note => note.id !== id);
+        save(); render();
+    };
+    window.addAssignment = () => {
+        const title = $('assignmentInput').value.trim();
+        if (!title) return $('assignmentInput').focus();
+        data.tasks.push({id:makeId(), title, date:$('assignmentDate').value, subjectId:selectedSubjectId, done:false});
+        $('assignmentInput').value = ''; $('assignmentDate').value = ''; save(); render();
+    };
+    window.toggleTask = id => {
+        const task = data.tasks.find(item => item.id === id);
+        if (task) task.done = !task.done;
+        save(); render();
+    };
+    window.deleteTask = id => { data.tasks = data.tasks.filter(task => task.id !== id); save(); render(); };
+    window.addChapter = () => {
+        const title = $('chapterInput').value.trim(), subject = currentSubject();
+        if (!title || !subject) return;
+        subject.chapters = subject.chapters || [];
+        if (!subject.chapters.some(chapter => chapter.name.toLowerCase() === title.toLowerCase()))
+            subject.chapters.push({id:makeId(), name:title, done:false});
+        $('chapterInput').value = ''; save(); render();
+    };
+    window.toggleChapter = id => {
+        const chapter = currentSubject()?.chapters?.find(item => item.id === id);
+        if (chapter) chapter.done = !chapter.done;
+        save(); render();
+    };
+    window.addExam = () => {
+        const title = $('examInput').value.trim();
+        if (!title) return $('examInput').focus();
+        data.exams.push({id:makeId(), title, date:$('examDate').value, notes:$('examNotes').value.trim(), subjectId:selectedSubjectId});
+        $('examInput').value = ''; $('examDate').value = ''; $('examNotes').value = ''; save(); render();
+    };
+    window.deleteExam = id => { data.exams = data.exams.filter(exam => exam.id !== id); save(); render(); };
+    window.startTimer = () => {
+        if (timer) return;
+        timer = setInterval(() => {
+            if (secondsLeft > 0) secondsLeft--;
+            updateTimer();
+            if (secondsLeft === 0) { clearInterval(timer); timer = null; alert('Study session complete! Take a short break.'); }
+        }, 1000);
+    };
+    window.pauseTimer = () => { clearInterval(timer); timer = null; };
+    window.resetTimer = () => { window.pauseTimer(); secondsLeft = 25 * 60; updateTimer(); };
+    function updateTimer() {
+        $('timer').textContent = `${String(Math.floor(secondsLeft / 60)).padStart(2,'0')}:${String(secondsLeft % 60).padStart(2,'0')}`;
+    }
+    window.addLibraryResource = () => {
+        const title = $('bookTitle').value.trim();
+        if (!title) return $('bookTitle').focus();
+        data.library.push({id:makeId(), title, category:$('bookCategory').value, subject:$('bookSubject').value.trim(), link:$('bookLink').value.trim(), description:$('bookDescription').value.trim()});
+        for (const key of ['bookTitle','bookSubject','bookLink','bookDescription']) $(key).value = '';
+        save(); render();
+    };
+    window.deleteResource = id => { data.library = data.library.filter(item => item.id !== id); save(); render(); };
+    function taskHTML(task) {
+        return `<div class="panel"><label><input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask('${task.id}')"> <strong>${escapeHTML(task.title)}</strong></label><p>${escapeHTML(subjectName(task.subjectId))}${task.date ? ' · Due ' + escapeHTML(task.date) : ''}</p><button onclick="deleteTask('${task.id}')">Delete</button></div>`;
+    }
+    function examHTML(exam) {
+        return `<div class="panel"><h3>${escapeHTML(exam.title)}</h3><p>${escapeHTML(subjectName(exam.subjectId))}${exam.date ? ' · ' + escapeHTML(exam.date) : ''}</p>${exam.notes ? `<p>${escapeHTML(exam.notes)}</p>` : ''}<button onclick="deleteExam('${exam.id}')">Delete</button></div>`;
+    }
+    function render() {
+        const completed = data.tasks.filter(task => task.done).length;
+        const progress = data.tasks.length ? Math.round(completed / data.tasks.length * 100) : 0;
+        $('subjectCount').textContent = data.subjects.length;
+        $('taskCount').textContent = data.tasks.length;
+        $('completedCount').textContent = completed;
+        $('progressCount').textContent = progress + '%';
+        $('analyticsText').textContent = progress + '% Completed';
+        $('progressBar').style.width = progress + '%';
+        $('subjectList').innerHTML = data.subjects.length ? data.subjects.map(subject => `<div class="panel"><h3>${escapeHTML(subject.name)}</h3><button onclick="openSubject('${subject.id}')">Open</button> <button onclick="deleteSubject('${subject.id}')">Delete</button></div>`).join('') : '<p>No subjects yet. Add one to get started.</p>';
+        const subject = currentSubject();
+        if (subject && !$('subjectDetails').classList.contains('hidden')) {
+            $('selectedSubject').textContent = subject.name;
+            $('notesList').innerHTML = (subject.notes || []).map(note => `<div class="panel"><p>${escapeHTML(note.text)}</p><small>${escapeHTML(note.date)}</small> <button onclick="deleteNote('${note.id}')">Delete</button></div>`).join('') || '<p>No notes saved yet.</p>';
+            $('assignmentList').innerHTML = data.tasks.filter(task => task.subjectId === selectedSubjectId).map(taskHTML).join('') || '<p>No assignments for this subject.</p>';
+            $('chapterList').innerHTML = (subject.chapters || []).map(chapter => `<div><label><input type="checkbox" ${chapter.done ? 'checked' : ''} onchange="toggleChapter('${chapter.id}')"> ${escapeHTML(chapter.name)}</label></div>`).join('') || '<p>No chapters added yet.</p>';
+            $('examList').innerHTML = data.exams.filter(exam => exam.subjectId === selectedSubjectId).map(examHTML).join('') || '<p>No exam plans for this subject.</p>';
+        }
+        $('allTasks').innerHTML = data.tasks.map(taskHTML).join('') || '<p>No assignments added yet.</p>';
+        $('allExams').innerHTML = data.exams.map(examHTML).join('') || '<p>No exams planned yet.</p>';
+        const today = new Date().toISOString().slice(0, 10);
+        const upcoming = data.exams.filter(exam => !exam.date || exam.date >= today).sort((a,b) => (a.date || '').localeCompare(b.date || ''));
+        $('dashboardExams').innerHTML = upcoming.slice(0, 4).map(examHTML).join('') || '<p>No upcoming examinations.</p>';
+        const query = ($('librarySearch').value || '').trim().toLowerCase(), category = $('libraryFilter').value;
+        const resources = data.library.filter(item => (category === 'All' || item.category === category) && [item.title,item.subject,item.description].some(value => (value || '').toLowerCase().includes(query)));
+        $('libraryList').innerHTML = resources.map(item => `<div class="panel"><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.category)}${item.subject ? ' · ' + escapeHTML(item.subject) : ''}</p><p>${escapeHTML(item.description)}</p>${item.link ? `<a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer">Open resource</a>` : ''} <button onclick="deleteResource('${item.id}')">Delete</button></div>`).join('') || '<p>No matching resources found.</p>';
+    }
+    if (sessionStorage.getItem(sessionKey)) {
+        $('loginPage').classList.add('hidden'); $('mainApp').classList.remove('hidden'); loadProfile();
+    }
+    updateTimer(); render();
+})();
+</script>
+</body>
+</html>
